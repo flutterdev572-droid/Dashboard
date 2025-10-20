@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.controllers.AttendanceController" spacing="15" style="-fx-background-color: #f8f9fa;">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+
+    <!-- Header -->
+    <Label text="Attendance Management" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+    <!-- Search Section -->
+    <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #e0e0e0; -fx-padding: 15;">
+        <Label text="Search Filters" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #34495e;" />
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <VBox spacing="5">
+                <Label text="Employee Name:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                <TextField fx:id="txtEmployeeName" promptText="Enter employee name" style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #bdc3c7; -fx-pref-width: 200;" />
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="From Date:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                <DatePicker fx:id="dpFrom" style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #bdc3c7;" />
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="To Date:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                <DatePicker fx:id="dpTo" style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #bdc3c7;" />
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Actions" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                <HBox spacing="10">
+                    <Button text="Search" onAction="#handleSearch" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" />
+                    <Button text="Clear" onAction="#handleClearSearch" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" />
+                </HBox>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- Action Buttons -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Button text="Add Attendance" onAction="#handleAddAttendance" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 8 15;" />
+        <Button text="Export to Excel" onAction="#handleExportToExcel" style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 8 15;" />
+    </HBox>
+
+    <!-- Status Label -->
+    <Label fx:id="lblStatus" style="-fx-text-fill: #7f8c8d; -fx-font-style: italic;" />
+
+    <!-- Table -->
+    <TableView fx:id="attendanceTable" style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #e0e0e0;">
+        <columns>
+            <TableColumn fx:id="employeeNameColumn" text="Employee Name" prefWidth="150" />
+            <TableColumn fx:id="dateColumn" text="Date" prefWidth="120" />
+            <TableColumn fx:id="checkInColumn" text="Check-In" prefWidth="100" />
+            <TableColumn fx:id="checkOutColumn" text="Check-Out" prefWidth="100" />
+            <TableColumn fx:id="statusColumn" text="Status" prefWidth="120" />
+            <TableColumn fx:id="vacationColumn" text="On Vacation" prefWidth="100" />
+            <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="120" />
+        </columns>
+    </TableView>
+</VBox>

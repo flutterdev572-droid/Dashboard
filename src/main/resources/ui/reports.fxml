@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="app.controllers.ReportsController"
+            prefWidth="1100" prefHeight="700">
+    <children>
+        <VBox spacing="12" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10"
+              AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Employee:" style="-fx-font-weight:bold;"/>
+                <ComboBox fx:id="cbEmployee" prefWidth="300" promptText="Search / Select employee"/>
+                <Label text="From:" style="-fx-font-weight:bold;"/>
+                <DatePicker fx:id="dpFrom"/>
+                <Label text="To:" style="-fx-font-weight:bold;"/>
+                <DatePicker fx:id="dpTo"/>
+                <Button text="Search Attendance" onAction="#onSearchAttendance" />
+                <Button text="Export Attendance (Excel)" onAction="#onExportAttendance" />
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblStatus" textFill="#333333"/>
+            </HBox>
+
+            <TabPane>
+                <tabs>
+                    <Tab text="Attendance" closable="false">
+                        <content>
+                            <VBox spacing="8" padding="8">
+                                <TableView fx:id="tvAttendance" prefHeight="460">
+                                    <columns>
+                                        <TableColumn fx:id="colDate" text="Date" prefWidth="100"/>
+                                        <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+                                        <TableColumn fx:id="colCheckIn" text="Check In" prefWidth="100"/>
+                                        <TableColumn fx:id="colCheckOut" text="Check Out" prefWidth="100"/>
+                                        <TableColumn fx:id="colWorkedHours" text="Worked Hours" prefWidth="110"/>
+                                        <TableColumn fx:id="colRemarks" text="Remarks" prefWidth="260"/>
+
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </content>
+                    </Tab>
+
+                    <Tab text="Payroll" closable="false">
+                        <content>
+                            <VBox spacing="8" padding="8">
+                                <HBox spacing="12">
+                                    <Button text="Search Payroll Summary" onAction="#onSearchPayroll"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button text="Export Payroll (Excel)" onAction="#onExportPayroll"/>
+                                </HBox>
+
+                                <GridPane hgap="12" vgap="8">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="50"/>
+                                        <ColumnConstraints percentWidth="50"/>
+                                    </columnConstraints>
+
+                                    <Label text="Employee:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblPayrollEmployee" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="Period:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblPayrollPeriod" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                    <Label text="Total Days Worked:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblTotalDays" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                    <Label text="Total Salary:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblTotalSalary" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                    <Label text="Total Overtime (hrs):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblTotalOvertime" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                    <Label text="Total Bonus:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblTotalBonus" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                                    <Label text="Total Deductions:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                                    <Label fx:id="lblTotalDeductions" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                                </GridPane>
+                            </VBox>
+                        </content>
+                    </Tab>
+                </tabs>
+            </TabPane>
+        </VBox>
+    </children>
+</AnchorPane>

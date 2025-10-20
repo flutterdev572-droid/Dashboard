@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.geometry.Pos?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="app.controllers.DashboardController"
+            fx:id="rootPane"
+            stylesheets="@../styles.css">
+
+    <top>
+        <VBox spacing="0">
+            <!-- Connection Status Bar -->
+            <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="8">
+                <padding>
+                    <Insets top="5" right="15" bottom="5" left="15"/>
+                </padding>
+                <Label text="Database Status:" styleClass="status-label"/>
+                <Label fx:id="lblDbStatus" text="Checking..." styleClass="status-value"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="⟳ Refresh" onAction="#refreshConnectionStatus" styleClass="refresh-btn"/>
+            </HBox>
+
+            <!-- Main Navigation Bar -->
+            <HBox spacing="15" styleClass="nav-bar" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="12" right="20" bottom="12" left="20"/>
+                </padding>
+                <Label fx:id="lblDashboardTitle"
+                       text="🏭 Chem-Tech Dashboard"
+                       styleClass="app-title"
+                       onMouseClicked="#returnToDashboard"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Navigation Buttons -->
+                <Button fx:id="btnEmployees"    text="Employees"    onAction="#openEmployees"   styleClass="nav-btn"/>
+                <Button fx:id="btnDepartments"  text="Departments"  onAction="#openDepartments" styleClass="nav-btn"/>
+                <Button fx:id="btnAttendance"   text="Attendance"   onAction="#openAttendance"  styleClass="nav-btn"/>
+                <Button fx:id="btnPayroll"      text="Payroll"      onAction="#openPayroll"     styleClass="nav-btn"/>
+                <Button fx:id="btnBonus"        text="Bonuses &amp; Deductions" onAction="#openBonusDeduction" styleClass="nav-btn"/>
+                <Button fx:id="btnOvertime"     text="Overtime &amp; Lateness" onAction="#openOvertimeLateness" styleClass="nav-btn"/>
+                <Button fx:id="btnVacations"     text="Vacations" onAction="#openVacations" styleClass="nav-btn"/>
+                <Button fx:id="btnPermissions"     text="Permissions" onAction="#openPermissions" styleClass="nav-btn"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <!-- Dynamic Content Area -->
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <VBox alignment="CENTER" spacing="20">
+                <ImageView fx:id="logoImage"
+                           fitWidth="400"
+                           preserveRatio="true"
+                           pickOnBounds="true">
+                    <image>
+                        <Image url="@../images/colord_logo.png"/>
+                    </image>
+                </ImageView>
+
+                <!-- New section: Arabic slogan + image -->
+                <VBox alignment="CENTER" spacing="10">
+                    <Label text="كيم تك فخر الصناعه المصريه"
+                           styleClass="slogan-label"/>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

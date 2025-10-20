@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="app.controllers.EmployeeController" prefWidth="1000" prefHeight="600">
+    <children>
+        <VBox layoutX="10" layoutY="10" spacing="10"
+              AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10"
+              AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+
+            <HBox spacing="12">
+
+                <!-- Table -->
+                <VBox spacing="8" prefWidth="820">
+                    <TableView fx:id="employeeTable" prefHeight="420">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="70"/>
+                            <TableColumn fx:id="colName" text="Name" prefWidth="180"/>
+                            <TableColumn fx:id="colEmail" text="Email" prefWidth="160"/>
+                            <TableColumn fx:id="colPhone" text="Phone" prefWidth="100"/>
+                            <TableColumn fx:id="colRole" text="Role" prefWidth="120"/>
+                            <TableColumn fx:id="colShift" text="Shift" prefWidth="120"/>
+                            <TableColumn fx:id="colHireDate" text="Hire Date" prefWidth="100"/>
+                            <TableColumn fx:id="colSalary" text="Salary" prefWidth="90"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- Form -->
+                <VBox spacing="8" prefWidth="320" styleClass="form-box">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Label text="Employee Form" styleClass="section-title"/>
+
+                    <TextField fx:id="txtName" promptText="Full Name"/>
+                    <TextField fx:id="txtEmail" promptText="Email (optional)"/>
+                    <TextField fx:id="txtPhone" promptText="Phone (optional)"/>
+                    <ComboBox fx:id="cbRole" promptText="Role"/>
+                    <DatePicker fx:id="dpHireDate" promptText="Add Hire Date"/>
+                    <TextField fx:id="txtSalary" promptText="Salary"/>
+                    <ComboBox fx:id="cbDepartment" promptText="Select Department"/>
+                    <ComboBox fx:id="cbManager" promptText="Select Manager (optional)"/>
+                    <PasswordField fx:id="txtPassword" promptText="Password"/>
+
+                    <!-- 🔹 New Shift Section -->
+                    <Label text="Shift" style="-fx-font-weight: bold; -fx-padding: 5 0 0 0;"/>
+                    <ComboBox fx:id="cbShift" promptText="Select Shift"/>
+                    <Label text="Hint: Choose shift (e.g., Morning from 08:00 to 16:00)"
+                           style="-fx-font-size: 11px; -fx-text-fill: gray;"/>
+
+                    <!-- Buttons -->
+                    <HBox spacing="8">
+                        <Button text="Add" onAction="#handleAdd"/>
+                        <Button text="Update" onAction="#handleUpdate"/>
+                        <Button text="Delete" onAction="#handleDelete"/>
+                    </HBox>
+
+                    <!-- Status Label -->
+                    <Label fx:id="lblStatus" textFill="#2b2b2b"/>
+                </VBox>
+
+            </HBox>
+        </VBox>
+    </children>
+</AnchorPane>
